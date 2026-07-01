@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Four AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Connect Four <span class="subtitle">vs. Minimax AI</span></h1>
+      <p id="status" class="status">Loading…</p>
+    </header>
+
+    <div class="board-wrap">
+      <div id="board" class="board" aria-label="Connect Four board"></div>
+
+      <div id="banner" class="banner hidden">
+        <p id="banner-text"></p>
+        <button id="restart-banner" onclick="startNewGame()">Play again</button>
+      </div>
+    </div>
+
+    <p id="stats" class="stats">Stats will appear here after the AI moves.</p>
+
+    <div class="controls">
+      <button id="restart" class="btn">Restart game</button>
+    </div>
+
+    <footer>
+      <p>You are <span class="legend red">red</span>. AI is
+         <span class="legend yellow">yellow</span>.
+         Click any column to drop your piece.</p>
+    </footer>
+  </main>
+
+  <!-- Load order matters: board globals first, AI uses them, main uses both. -->
+  <script src="board.js"></script>
+  <script src="ai.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
